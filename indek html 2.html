@@ -1,0 +1,893 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Fight Gear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--rojo:#e31c25;
+--negro:#111;
+--gris:#1b1b1b;
+--blanco:#fff;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:Roboto,sans-serif;
+background:#111;
+color:white;
+}
+
+h1,h2,h3{
+font-family:Oswald,sans-serif;
+text-transform:uppercase;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(0,0,0,.9);
+z-index:999;
+border-bottom:2px solid var(--rojo);
+}
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+}
+
+.logo{
+font-size:2rem;
+font-weight:bold;
+color:var(--rojo);
+}
+
+.logo span{
+color:white;
+}
+
+.nav-links{
+display:flex;
+list-style:none;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.nav-links a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+.nav-links a:hover{
+color:var(--rojo);
+}
+
+.cart{
+position:relative;
+cursor:pointer;
+}
+
+#cart-count{
+background:red;
+padding:4px 8px;
+border-radius:50%;
+font-size:12px;
+position:absolute;
+top:-10px;
+right:-10px;
+}
+
+.hero{
+height:100vh;
+background:
+linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.7)),
+url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_LGSZU5fo75GgmmrKFS3hJKOFPo4c24NKJg&s");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero h1{
+font-size:5rem;
+}
+
+.hero p{
+font-size:1.4rem;
+margin:20px 0;
+}
+
+.btn{
+display:inline-block;
+background:var(--rojo);
+padding:12px 30px;
+color:white;
+text-decoration:none;
+font-weight:bold;
+border:2px solid var(--rojo);
+}
+
+.btn:hover{
+background:transparent;
+color:var(--rojo);
+}
+
+section{
+padding:100px 0;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+margin-bottom:50px;
+}
+
+.section-title::after{
+content:'';
+display:block;
+width:70px;
+height:4px;
+background:var(--rojo);
+margin:15px auto;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:#1c1c1c;
+padding:20px;
+text-align:center;
+border:1px solid #333;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:var(--rojo);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.price{
+display:block;
+font-size:1.3rem;
+color:var(--rojo);
+margin:10px 0;
+font-weight:bold;
+}
+
+button{
+background:var(--rojo);
+border:none;
+padding:10px 20px;
+color:white;
+cursor:pointer;
+font-weight:bold;
+}
+
+button:hover{
+opacity:.8;
+}
+
+.banner{
+height:400px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:4rem;
+font-weight:bold;
+background-size:cover;
+background-position:center;
+}
+
+.mma-banner{
+background:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1549719386-74dfcbf7dbed');
+}
+
+.boxing-banner{
+background:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1517438476312-10d79c077509');
+}
+
+.muay-banner{
+background:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('https://images.unsplash.com/photo-1518611012118-696072aa579a');
+}
+
+.ofertas{
+background:
+linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),
+url('https://images.unsplash.com/photo-1511884642898-4c92249e20b6');
+background-size:cover;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:30px;
+}
+
+table th,
+table td{
+border:1px solid #444;
+padding:15px;
+text-align:center;
+}
+
+table th{
+background:var(--rojo);
+}
+
+footer{
+background:black;
+text-align:center;
+padding:40px;
+margin-top:50px;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+background:#222;
+border:1px solid #444;
+color:white;
+}
+
+#cart-items{
+margin-top:30px;
+}
+
+.cart-item{
+background:#222;
+padding:15px;
+margin-bottom:10px;
+display:flex;
+justify-content:space-between;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+font-size:3rem;
+}
+
+.nav-links{
+font-size:12px;
+gap:10px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="navbar">
+
+<div class="logo">
+FIGHT <span>GEAR</span>
+</div>
+
+<ul class="nav-links">
+
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#mma">MMA</a></li>
+<li><a href="#boxing">King Boxing</a></li>
+<li><a href="#muaythai">Muay Thai</a></li>
+<li><a href="#ofertas">Ofertas</a></li>
+<li><a href="#nosotros">Nosotros</a></li>
+<li><a href="#blog">Blog</a></li>
+<li><a href="#contacto">Contacto</a></li>
+<li><a href="#cv">Curriculum</a></li>
+<li class="cart">
+<a href="#carrito">🛒</a>
+<span id="cart-count">0</span>
+</li>
+
+</ul>
+
+</div>
+
+</header>
+
+<section id="inicio" class="hero">
+
+<div>
+
+<h1>ENTRENA COMO UN CAMPEÓN</h1>
+
+<p>
+Equipamiento profesional para MMA,
+King Boxing y Muay Thai
+</p>
+
+<a href="#mma" class="btn">
+Ver Productos
+</a>
+
+</div>
+
+</section>
+```
+```html
+<!-- MMA -->
+
+<section id="mma">
+
+<div class="banner mma-banner">
+MMA
+</div>
+
+<div class="container">
+
+<h2 class="section-title">
+Equipamiento MMA
+</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://acdn-us.mitiendanube.com/stores/982/617/products/rdx-guantes-de-agarre-mma-kara-negro-4-00f01ee76ca3d7a71c17169861236052-480-0.webp">
+
+<h3>Guantes MMA Pro</h3>
+
+<span class="price">$59.99</span>
+
+<button onclick="addToCart('Guantes MMA Pro',59.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://acdn-us.mitiendanube.com/stores/298/143/products/short-no-gi-no-mercy-c048e7802b0be305a817076085503075-1024-1024.webp">
+
+<h3>Short MMA Elite</h3>
+
+<span class="price">$39.99</span>
+
+<button onclick="addToCart('Short MMA Elite',39.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTelCCm3sBtesjZ6-JEM3TQWPRt3dtC8bxQA&s">
+
+<h3>Protector Bucal</h3>
+
+<span class="price">$14.99</span>
+
+<button onclick="addToCart('Protector Bucal',14.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- KING BOXING -->
+
+<section id="boxing">
+
+<div class="banner boxing-banner">
+KING BOXING
+</div>
+
+<div class="container">
+
+<h2 class="section-title">
+Equipamiento Boxeo
+</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="data:image/jpeg;base64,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">
+
+<h3>King Gloves Pro</h3>
+
+<span class="price">$89.99</span>
+
+<button onclick="addToCart('King Gloves Pro',89.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShqZNB-Rj8SwUUZlA3sPe7UiraP5W5z4Dleg&s">
+
+<h3>Casco Profesional</h3>
+
+<span class="price">$54.99</span>
+
+<button onclick="addToCart('Casco Profesional',54.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGLgnrXEwZ19GM4nx4RrO1i-MCU_y3DPquGg&s">
+
+<h3>Vendas Pro</h3>
+
+<span class="price">$12.99</span>
+
+<button onclick="addToCart('Vendas Pro',12.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MUAY THAI -->
+
+<section id="muaythai">
+
+<div class="banner muay-banner">
+MUAY THAI
+</div>
+
+<div class="container">
+
+<h2 class="section-title">
+Equipamiento Muay Thai
+</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://m.media-amazon.com/images/I/71qAmuIfDmL._AC_SL1500_.jpg">
+
+<h3>Canilleras Thai</h3>
+
+<span class="price">$49.99</span>
+
+<button onclick="addToCart('Canilleras Thai',49.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRB4dvbnOMDQlXa5xMGeA9ftDP301zHtEHa5g&s">
+
+<h3>Short Muay Thai</h3>
+
+<span class="price">$34.99</span>
+
+<button onclick="addToCart('Short Muay Thai',34.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+<div class="card">
+
+<img src="https://decathlon.com.ar/cdn/shop/files/pic_88aef945-a014-48d2-92c0-3fc8262c6747.jpg?v=1772692071&width=1024">
+
+<h3>Guantes Thai Premium</h3>
+
+<span class="price">$74.99</span>
+
+<button onclick="addToCart('Guantes Thai Premium',74.99)">
+Añadir al carrito
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- OFERTAS -->
+
+<section id="ofertas" class="ofertas">
+
+<div class="container">
+
+<h2 class="section-title">
+Ofertas Mayoristas
+</h2>
+
+<p style="text-align:center;font-size:1.2rem;margin-bottom:30px;">
+
+Comprando por mayor obtenés descuentos especiales
+para gimnasios, academias y clubes deportivos.
+
+</p>
+
+<table>
+
+<tr>
+<th>Cantidad</th>
+<th>Descuento</th>
+</tr>
+
+<tr>
+<td>5 a 10 productos</td>
+<td>10%</td>
+</tr>
+
+<tr>
+<td>11 a 20 productos</td>
+<td>15%</td>
+</tr>
+
+<tr>
+<td>21 a 50 productos</td>
+<td>20%</td>
+</tr>
+
+<tr>
+<td>Más de 50 productos</td>
+<td>25%</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+```html
+<!-- NOSOTROS -->
+
+<section id="nosotros">
+
+<div class="container">
+
+<h2 class="section-title">
+Nuestros Entrenadores
+</h2>
+
+<div class="products">
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1566753323558-f4e0952af115">
+
+<h3>Juan Martínez</h3>
+
+<p>
+Entrenador profesional de MMA con más de 15 años
+de experiencia formando atletas de alto rendimiento.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e">
+
+<h3>Carlos Gómez</h3>
+
+<p>
+Ex campeón nacional de boxeo y preparador físico
+especializado en deportes de combate.
+</p>
+
+</div>
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d">
+
+<h3>Andrés Silva</h3>
+
+<p>
+Especialista en Muay Thai y acondicionamiento físico
+para competición profesional.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- BLOG -->
+
+<section id="blog">
+
+<div class="container">
+
+<h2 class="section-title">
+Blog
+</h2>
+
+<div class="card">
+
+<h3>Nuestra Experiencia</h3>
+
+<br>
+
+<p>
+
+Durante años hemos trabajado con atletas,
+academias y gimnasios de todo el país.
+
+Nos especializamos en equipamiento de alta calidad
+para MMA, Boxeo y Muay Thai.
+
+Miles de clientes confían en Fight Gear gracias a
+nuestros productos resistentes, seguros y aprobados
+por entrenadores profesionales.
+
+Nuestro objetivo es brindar equipamiento que permita
+entrenar al máximo nivel y obtener el mejor rendimiento.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CONTACTO -->
+
+<section id="contacto">
+
+<div class="container">
+
+<h2 class="section-title">
+Contacto
+</h2>
+
+<div class="card">
+
+<h3>Redes Sociales</h3>
+
+<br>
+
+<p>📷 Instagram: @fightgear</p>
+
+<br>
+
+<p>📘 Facebook: Fight Gear Oficial</p>
+
+<br>
+
+<p>🎵 TikTok: @fightgear</p>
+
+<br>
+
+<p>📧 Email: contacto@fightgear.com</p>
+
+<br>
+
+<p>📱 WhatsApp: +54 9 11 1234 5678</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CURRICULUM -->
+
+<section id="cv">
+
+<div class="container">
+
+<h2 class="section-title">
+Trabaja con Nosotros
+</h2>
+
+<div class="card">
+
+<form>
+
+<input
+type="text"
+placeholder="Nombre completo"
+required>
+
+<input
+type="email"
+placeholder="Correo electrónico"
+required>
+
+<input
+type="tel"
+placeholder="Teléfono">
+
+<textarea
+rows="6"
+placeholder="Experiencia laboral">
+</textarea>
+
+<label>
+Adjuntar Curriculum:
+</label>
+
+<br><br>
+
+<input
+type="file">
+
+<br><br>
+
+<button type="submit">
+Enviar Curriculum
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CARRITO -->
+
+<section id="carrito">
+
+<div class="container">
+
+<h2 class="section-title">
+Carrito de Compras
+</h2>
+
+<div id="cart-items">
+</div>
+
+<h2 id="total">
+Total: $0
+</h2>
+
+</div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2 style="color:#e31c25;">
+FIGHT GEAR
+</h2>
+
+<br>
+
+<p>
+MMA • King Boxing • Muay Thai
+</p>
+
+<br>
+
+<p>
+© 2026 Todos los derechos reservados
+</p>
+
+</footer>
+
+<script>
+
+let cart = [];
+
+function addToCart(nombre,precio){
+
+cart.push({
+nombre:nombre,
+precio:precio
+});
+
+updateCart();
+
+}
+
+function updateCart(){
+
+const cartItems =
+document.getElementById("cart-items");
+
+const cartCount =
+document.getElementById("cart-count");
+
+const total =
+document.getElementById("total");
+
+cartItems.innerHTML = "";
+
+let suma = 0;
+
+cart.forEach((item,index)=>{
+
+suma += item.precio;
+
+cartItems.innerHTML += `
+
+<div class="cart-item">
+
+<span>
+${item.nombre}
+</span>
+
+<span>
+$${item.precio}
+</span>
+
+</div>
+
+`;
+
+});
+
+cartCount.innerHTML = cart.length;
+
+total.innerHTML =
+"Total: $" + suma.toFixed(2);
+}
+</script>
+
+</body>
+</html>
+```
